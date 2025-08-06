@@ -1,0 +1,52 @@
+interface ATMMachine{
+    public void withdraw(double amount);
+    public void deposit(double amount);
+    public void checkBalance();
+}
+class Bank_Account implements ATMMachine{
+    String holderName;
+    double accountBalance;
+    Bank_Account(String holderName, double accountBalance){
+        this.holderName=holderName;
+        this.accountBalance=accountBalance;
+    }
+    public void withdraw(double amount){
+        if(amount<0&& amount>accountBalance){
+            System.out.println("Insufficient account balance.");
+        }
+        else if(amount<accountBalance){
+            accountBalance=accountBalance-amount;
+            System.out.println("Amount withdrwal successfully!");
+            System.out.println("Updated balance is: Rs."+accountBalance);
+        }
+    }
+    public void deposit(double amount){
+        if (amount==0){
+            System.out.println("No Updatation in the balance!");
+        }
+        else{
+            accountBalance=accountBalance+amount;
+            System.out.println("Amount deposited successfully!");
+            System.out.println("Updated balace is: Rs."+accountBalance);
+        }
+    }
+    public void checkBalance(){
+        System.out.println("Current balance is: Rs."+accountBalance);
+    }
+    void display(){
+        System.out.println("***************Account Details********************");
+        System.out.println("Account holder name: "+holderName);
+        System.out.println("Current Balance: "+accountBalance);
+    }
+}
+
+public class CodsoftTask_3 {
+    public static void main(String[] args) {
+        Bank_Account b=new Bank_Account("Manjari Tripathi", 4500.67);
+        b.display();
+        b.checkBalance();
+        b.withdraw(1000);
+        b.deposit(900);
+        b.display();
+    }
+}
